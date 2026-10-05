@@ -237,6 +237,28 @@ function initGallery() {
   startGalleryTimer();
 }
 
+/* Counts clicks on the buttons marked with a data-track attribute, for the
+   visitor statistics (Umami).
+
+   Umami's script creates window.umami when it loads. It is looked up at the
+   moment of the click rather than once at startup, for two reasons: Umami loads
+   after this file, so it isn't there yet when this runs; and an ad blocker may
+   stop it loading at all, in which case the link must simply work as normal.
+
+   Nothing here cancels or delays the click, so the download and new-tab
+   behaviour of the links is untouched. Umami's own data-umami-event attribute is
+   deliberately not used: on a same-tab link it cancels the click and navigates
+   itself, which would open the CV in the tab instead of saving it. */
+function initClickTracking() {
+  const trackedLinks = document.querySelectorAll('[data-track]');
+
+  trackedLinks.forEach(function (link) {
+    link.addEventListener('click', function () {
+      if (window.umami) window.umami.track(link.dataset.track);
+    });
+  });
+}
+
 /* Starts one enhancement in isolation.
 
    Everything in this file is an independent extra on top of a page that already
@@ -261,3 +283,4 @@ enhance('nav', initNav);
 enhance('nav pill sizing', initPillWidth);
 enhance('sticky header', initStickyHeader);
 enhance('photo slideshow', initGallery);
+enhance('click tracking', initClickTracking);

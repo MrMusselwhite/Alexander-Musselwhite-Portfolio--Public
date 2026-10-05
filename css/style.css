@@ -260,6 +260,8 @@ a {
 .hero__meta,
 .experience-item__meta,
 .project-card__tag,
+.post__tag,
+.post__back,
 .site-nav__links {
   font-family: var(--font-mono);
   font-size: var(--text-sm);
@@ -1082,7 +1084,10 @@ main > section > h2 {
   object-fit: cover;
 }
 
-.project-card__tag {
+/* Shared with the tag under a blog post's subtitle, so a project reads the same
+   in both places. */
+.project-card__tag,
+.post__tag {
   display: inline-block;
   font-weight: 400;
   color: var(--color-accent);
@@ -1156,6 +1161,188 @@ main > section > h2 {
   background-color: var(--color-surface);
   border-color: var(--color-accent-strong);
   color: var(--color-accent-strong);
+}
+
+/* --------------------------------------------------------------------------
+   Blog post (blog/_template.html)
+
+   Same two widths as the home page: the story reads in the narrow prose column,
+   while the main image under the title spreads to the wide track (Alexander's
+   pick), so it opens the post like a cover picture.
+
+   Styled by class rather than by `main > section`, because a post is one
+   <article>, not a stack of sections — none of the home page's section rules
+   reach it.
+   -------------------------------------------------------------------------- */
+
+/* Uneven top and bottom padding like the sections, but with the hero's larger
+   top, since the title is the first thing on the page. */
+.post {
+  max-width: var(--width-wide);
+  margin-inline: auto;
+  padding-inline: var(--space-md);
+  padding-block-start: var(--space-xl);
+  padding-block-end: var(--space-2xl);
+}
+
+.post__header,
+.post__body,
+.post__footer {
+  max-width: var(--width-text);
+  margin-inline: auto;
+}
+
+/* A long word or a pasted web address has no natural place to break, so without
+   this it pushes past the column and makes a phone screen scroll sideways. */
+.post__header,
+.post__body {
+  overflow-wrap: break-word;
+}
+
+.post__back {
+  display: inline-block;
+  margin-bottom: var(--space-md);
+  text-decoration: none;
+}
+
+.post__back:hover,
+.post__back:focus-visible {
+  color: var(--color-accent);
+}
+
+.post__subtitle {
+  margin-top: var(--space-sm);
+  font-size: var(--text-lg);
+  line-height: 1.45;
+  color: var(--color-text-muted);
+  /* Like balance on headings, but lighter: it only stops a lone word being left
+     on the last line, which is all a paragraph needs. */
+  text-wrap: pretty;
+}
+
+.post__tag {
+  margin-top: var(--space-xs);
+}
+
+.post__hero {
+  margin-block: var(--space-lg) var(--space-xl);
+}
+
+/* 3:2, the same shape as the project cards, so a card's image can open its post
+   too. As on the cards, aspect-ratio + object-fit mean an image of another shape
+   gets cropped to fit rather than changing the layout, and the background colour
+   holds the space while the file downloads. */
+.post__hero img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--radius-card);
+  background-color: var(--color-media);
+}
+
+/* Matches the photo captions in the slideshow on the home page: centred, with
+   balance evening out the lines if a long caption wraps (Alexander's call —
+   left-aligned, it looked out of line with the image's rounded corner).
+   No top margin: the line-height alone leaves a small gap, which keeps the
+   caption visibly attached to the image it describes. */
+.post__hero figcaption {
+  text-align: center;
+  text-wrap: balance;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+
+/* Long-form reading gets slightly more room between lines than the rest of the
+   site, which makes a page of paragraphs easier on the eye. */
+.post__body {
+  line-height: 1.7;
+  color: var(--color-text-soft);
+}
+
+/* "Every element that follows another gets space above it." Known as the
+   lobotomised owl selector (after how `* + *` looks). It spaces the story's blocks
+   evenly without the first one getting a stray gap, and without having to give
+   every kind of element its own margin. */
+.post__body > * + * {
+  margin-top: var(--space-sm);
+}
+
+.post__body p {
+  text-wrap: pretty;
+}
+
+/* Text sits closer to the heading it belongs to than to the block before it.
+   Written before the heading rules below, so a heading directly under another
+   heading keeps its own larger gap. */
+.post__body > :is(h2, h3) + * {
+  margin-top: var(--space-2xs);
+}
+
+/* Smaller than the home page's section headings: inside a post they divide one
+   story rather than introducing a whole new section. */
+.post__body > h2 {
+  margin-top: var(--space-xl);
+  font-size: var(--text-xl);
+  color: var(--color-text);
+}
+
+.post__body > h3 {
+  margin-top: var(--space-lg);
+  color: var(--color-text);
+}
+
+.post__body ul,
+.post__body ol {
+  padding-left: var(--space-md);
+}
+
+.post__body li + li {
+  margin-top: var(--space-3xs);
+}
+
+/* Links inside running text are underlined as well as teal. Colour alone isn't
+   enough to pick a link out of a paragraph — some readers can't tell the teal
+   from the grey text around it. */
+.post__body a {
+  color: var(--color-accent);
+  text-underline-offset: 0.15em;
+}
+
+.post__body a:hover,
+.post__body a:focus-visible {
+  color: var(--color-accent-strong);
+  text-decoration-thickness: 2px;
+}
+
+/* Not italic: only upright font files ship with the site, and asking for italic
+   would make the browser slant the letters itself, which looks cheap. */
+.post__body blockquote {
+  padding-left: var(--space-md);
+  border-left: 3px solid var(--color-accent);
+  font-size: var(--text-lg);
+  color: var(--color-text);
+}
+
+.post__footer {
+  margin-top: var(--space-xl);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-border);
+}
+
+/* .button carries a top margin meant for the hero; the border above already
+   provides the spacing here. */
+.post__footer .button {
+  margin-top: 0;
+}
+
+@media (min-width: 48rem) {
+  .post {
+    padding-inline: var(--space-lg);
+    padding-block-end: var(--space-3xl);
+  }
 }
 
 /* --------------------------------------------------------------------------

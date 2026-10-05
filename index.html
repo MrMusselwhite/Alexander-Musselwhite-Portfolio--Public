@@ -47,8 +47,10 @@
     <section id="hero" class="hero" aria-labelledby="hero-heading">
       <h1 id="hero-heading">Alexander Musselwhite</h1>
       <p class="hero__meta">Amsterdam, NL · Open to opportunities · EU &amp; UK work authorized</p>
-      <!-- download attribute tells the browser to save the linked file instead of navigating to it. -->
-      <a class="button" href="assets/Alexander-Musselwhite-CV.pdf" download>Download Resume</a>
+      <!-- download attribute tells the browser to save the linked file instead of navigating to it.
+           data-track names the click for the visitor statistics; initClickTracking in script.js
+           reads it. It changes nothing about how the link itself behaves. -->
+      <a class="button" href="assets/Alexander-Musselwhite-CV.pdf" download data-track="CV download (hero)">Download Resume</a>
     </section>
 
     <!-- A slideshow rather than a grid, so the photos don't dominate the page above
@@ -317,12 +319,13 @@
            secondary, so the main action is obvious without hiding the other. -->
       <div class="contact-actions">
         <a class="button" href="https://www.linkedin.com/in/alexander-musselwhite-7a7152214"
+           data-track="LinkedIn click"
            target="_blank" rel="noopener">
           Message me on LinkedIn<span class="visually-hidden"> (opens in a new tab)</span>
         </a>
 
         <!-- download tells the browser to save the file instead of navigating to it. -->
-        <a class="button button--secondary" href="assets/Alexander-Musselwhite-CV.pdf" download>Download Resume</a>
+        <a class="button button--secondary" href="assets/Alexander-Musselwhite-CV.pdf" download data-track="CV download (contact)">Download Resume</a>
       </div>
     </section>
   </main>
@@ -332,5 +335,16 @@
   </footer>
 
   <script src="js/script.js"></script>
+
+  <!-- Visitor statistics (Umami Cloud). Counts visits without setting cookies.
+       defer: fetched in the background and run only once the page is built, so it can
+         never delay the page appearing.
+       data-domains: only count visits on the live site, so previews in Live Server
+         don't show up as visitors.
+       data-do-not-track: skip visitors whose browser asks not to be tracked. -->
+  <script defer src="https://cloud.umami.is/script.js"
+          data-website-id="cbb5897f-5d2f-4e9e-b8ad-fc9d71ce182d"
+          data-domains="mrmusselwhite.github.io"
+          data-do-not-track="true"></script>
 </body>
 </html>

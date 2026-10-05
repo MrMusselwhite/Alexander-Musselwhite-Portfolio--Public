@@ -12,7 +12,10 @@ Source for my portfolio site. Hand-written HTML, CSS and JavaScript.
 - **Mobile-first**, with one main breakpoint at `48rem` and a second at `68rem` that exists purely
   so the project card images stay large enough to read.
 - **Self-hosted fonts** (Space Grotesk + JetBrains Mono, ~58 KB of WOFF2) rather than Google Fonts,
-  so there's no third-party request and no visitor IP handed to anyone.
+  so displaying the page never depends on someone else's server.
+- **One third-party request, on purpose:** cookieless visit counting with Umami. It loads with
+  `defer` so it can't delay the page, honours the browser's Do Not Track setting, and the site
+  works identically if it is blocked.
 - **Accessibility as a baseline:** semantic landmarks, a skip link, visible focus rings on
   everything interactive, `role="list"` where bullets are styled off, real `alt` text, and every
   animation wrapped in `prefers-reduced-motion`.
