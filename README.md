@@ -29,6 +29,7 @@ Source for my portfolio site. Hand-written HTML, CSS and JavaScript.
 
 ```
 index.html        The whole site — one page, anchor-linked sections
+blog/             One page per project write-up, linked from the project cards
 css/              Stylesheet
 js/               Nav toggle, photo slideshow, sticky header
 assets/           Images (WebP), self-hosted fonts, CV

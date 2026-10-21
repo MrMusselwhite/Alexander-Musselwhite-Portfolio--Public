@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<!--
+  See CLAUDE.md before changing the wording: the only figure from the thesis allowed
+  here is the sample size, and the post must never name the company or its industry.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beyond “Dear Customer”: What Personalised Emails Actually Change — Alexander Musselwhite</title>
+  <meta name="description" content="What my master’s thesis found about personalised marketing emails, from a field experiment with real business customers — and what it means for marketing teams.">
+  <!-- Colours the browser's own toolbar on phones to match the page background. -->
+  <meta name="theme-color" content="#ffffff">
+
+  <!-- The canonical link tells search engines which address is the "real" one for
+       this page, in case it's ever reachable under more than one. -->
+  <link rel="canonical" href="https://mrmusselwhite.github.io/Alexander-Musselwhite-Portfolio--Public/blog/thesis-personalisation.html">
+
+  <!-- Open Graph tags control the preview card LinkedIn and chat apps build when
+       someone pastes the link. Full addresses, because another company's server
+       reads them, not a browser sitting on this page. -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alexander Musselwhite">
+  <meta property="og:title" content="Beyond “Dear Customer”: What Personalised Emails Actually Change">
+  <meta property="og:description" content="What my master’s thesis found about personalised marketing emails, from a field experiment with real business customers — and what it means for marketing teams.">
+  <meta property="og:url" content="https://mrmusselwhite.github.io/Alexander-Musselwhite-Portfolio--Public/blog/thesis-personalisation.html">
+  <meta property="og:image" content="https://mrmusselwhite.github.io/Alexander-Musselwhite-Portfolio--Public/assets/images/blog/thesis-personalisation.webp">
+  <!-- X/Twitter reads the og: tags above, but needs this one to show the large image. -->
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Starts the body font downloading before the stylesheet has been read.
+       crossorigin is required for fonts even on the same site, or the browser
+       ignores this and downloads the file a second time. -->
+  <link rel="preload" href="../assets/fonts/space-grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <!-- Same header as index.html; links start with ../index.html because the
+       sections live on the home page. -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="header-sentinel" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../index.html" class="site-nav__brand">Alex Musselwhite</a>
+
+      <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu">
+        <span class="nav-toggle__icon" aria-hidden="true"></span>
+      </button>
+
+      <ul class="site-nav__links" id="nav-menu" role="list">
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#skills">Skills</a></li>
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <article class="post" aria-labelledby="post-title">
+      <header class="post__header">
+        <a class="post__back" href="../index.html#projects">&larr; Back to Projects</a>
+
+        <h1 id="post-title">Beyond “Dear Customer”: What Personalised Emails Actually Change</h1>
+
+        <p class="post__subtitle">A field experiment with real B2B email campaigns on when personalisation pays off, and when it doesn’t.</p>
+
+        <!-- Same wording as the tag on the project card. translate="no" stops a
+             browser's auto-translate rewriting a name. -->
+        <p class="post__tag" translate="no">UvA</p>
+      </header>
+
+      <!-- The thesis's Figure 1, padded with white to 3:2 rather than cropped (see
+           BLOG_JOBS in scripts/optimise-photos.py). 1303×869 rather than the usual
+           1800×1200 because the source is that small and is never enlarged.
+           fetchpriority="high" because this is the largest thing on screen when the
+           page opens — it must NOT be loading="lazy". -->
+      <figure class="post__hero">
+        <img src="../assets/images/blog/thesis-personalisation.webp" width="1303" height="869"
+             fetchpriority="high"
+             alt="Research model shown twice, once for each experiment, low and high personalisation. In both, an arrow runs from direct marketing personalisation to customer engagement, measured as open rate and click rate, and a second arrow from country points onto that link.">
+        <figcaption>The research model: does personalisation lift engagement, and does the customer’s country change how much?</figcaption>
+      </figure>
+
+      <div class="post__body">
+        <p>
+          Modern marketing platforms make personalisation almost effortless. A customer’s
+          name, their purchase history, even a message that appears to come from their
+          account manager can all be dropped into an email automatically. The usual
+          assumption is that the more personal a message feels, the better it performs.
+        </p>
+        <p>
+          For my MSc in Business Administration (Digital Business and Data) at the University of
+          Amsterdam, I wanted to test that assumption with real customers instead of a
+          survey. My thesis asked three questions: does personalising a marketing email
+          make business customers engage more? Does it matter <em>how far</em> you take it?
+          And do customers in different countries respond differently?
+        </p>
+
+        <h2>What I Did</h2>
+        <p>
+          I worked with a company that sells to business customers across the Netherlands
+          and Belgium, and ran the research as a field experiment inside its normal email
+          marketing. That meant real campaigns, real customers, and their actual behaviour,
+          not what people say they would do when asked.
+        </p>
+        <p>
+          There were two experiments. In each, customers were split at random into two
+          groups: one received a standard promotional email, the other a personalised
+          version of the same email. The two experiments tested two levels of
+          personalisation:
+        </p>
+        <ul>
+          <li><strong>Light:</strong> the customer’s name in the subject line and the email header.</li>
+          <li><strong>Heavy:</strong> the email framed as a personal recommendation from the customer’s own sales representative, someone they had met face to face, complete with their photo.</li>
+        </ul>
+        <p>
+          For every customer I recorded two things: whether they opened the email, and
+          whether they clicked through. All customer data was anonymised by the company
+          before it reached me.
+        </p>
+
+        <h3>Under the Hood</h3>
+        <p>For the statistically minded:</p>
+        <ul>
+          <li><strong>Sample:</strong> more than 2,000 business customers across the two experiments.</li>
+          <li><strong>Random assignment.</strong> Customers were randomly split into test and control groups.</li>
+          <li><strong>Binary logistic regression.</strong> Almost everything in the data set is a yes-or-no: opened or not, clicked or not. Logistic regression is built for exactly that kind of outcome, and it reports how much each factor changes the odds of an open or a click, which translates cleanly into business terms.</li>
+          <li><strong>Country as a moderator.</strong> Rather than simply comparing the two countries, the models tested whether personalisation itself worked differently in the Netherlands than in Belgium.</li>
+          <li><strong>Controls.</strong> Customer tenure and turnover segment were kept in every model, so the effect of personalisation couldn’t be confused with loyal or high-spending customers just engaging more anyway.</li>
+          <li><strong>Data preparation and regression models ran in Python:</strong> removing duplicate records, turning engagement into yes/no flags and running the analyses.</li>
+        </ul>
+
+        <h2>What Managers Should Take From It</h2>
+
+        <h3>1. A Name in the Subject Line Gets Emails Opened</h3>
+        <p>
+          The light version clearly raised open rates compared with the standard email, and
+          by a similar amount in both countries. It is cheap, simple to set up and reliable,
+          which makes it a sensible default for any campaign where being seen is the goal,
+          such as awareness or announcements.
+        </p>
+
+        <h3>2. Opened Isn’t the Same as Clicked</h3>
+        <p>
+          The customer’s name got people to open the email, but it didn’t reliably get them
+          to click through to anything. A personalised subject line earns attention; it
+          doesn’t do the work of the content inside. So decide what a campaign is for
+          before deciding how to personalise it, because opens and action call for
+          different tactics.
+        </p>
+
+        <h3>3. More Personal Isn’t Automatically Better</h3>
+        <p>
+          The sales-representative email was the most elaborate version, but it didn’t
+          reliably outperform the standard email on either opens or clicks. This fits a
+          wider idea in the research of a personalisation “sweet spot”: beyond a certain
+          point, extra tailoring stops adding value and can start to feel intrusive. Heavy
+          personalisation also costs more to build and maintain, so it should prove itself
+          in a test before it becomes the default.
+        </p>
+
+        <h3>4. Segment by Customer Value, Not by Country</h3>
+        <p>
+          I expected Dutch and Belgian customers to respond differently, given the cultural
+          differences and differences in digital skills between the two countries. They
+          didn’t. What did make a difference was customer value: customers in the
+          higher-value segments engaged noticeably more than the rest. For neighbouring
+          markets like these, targeting effort by customer value is likely to be a better
+          use of budget than building separate campaigns for each country.
+        </p>
+
+        <!-- Quotation marks are the curly “ ” kind, not straight " ". -->
+        <blockquote>
+          <p>“Decide what a campaign is for before deciding how personal to make it.”</p>
+        </blockquote>
+
+        <h2>What It Can’t Tell You</h2>
+        <p>
+          A field experiment is as realistic as research gets, but realism has a price: you
+          can’t control everything going on around it. A few limits are worth keeping in
+          mind:
+        </p>
+        <ul>
+          <li>It covered one company in one industry, so the results may not carry over to others, or to selling direct to consumers.</li>
+          <li>The Netherlands and Belgium are culturally close. Countries further apart might well respond differently.</li>
+          <li>Clicks are much rarer than opens, which makes effects on clicks harder to detect with confidence.</li>
+          <li>The two levels of personalisation were tested in separate campaigns, which makes comparing them directly less precise.</li>
+        </ul>
+
+        <h2>What I’d Do Next</h2>
+        <p>
+          The obvious next step is a single campaign that sends the standard, light and heavy
+          versions of the same email at the same time, so the levels of personalisation can
+          be compared head to head. I would also follow customers beyond the click, to see
+          whether personalisation changes what they actually buy, and over a longer period
+          to see whether it builds loyalty.
+        </p>
+
+        <h2>What I Learned</h2>
+        <p>
+          Running research inside a business is a constant trade-off between doing things
+          the textbook way and doing what the business can actually support: the marketing
+          platform, the campaign calendar and the customer list all set limits. Working
+          within them taught me to design around real constraints, and to report results
+          honestly, including the ones that didn’t turn out the way I expected.
+        </p>
+      </div>
+
+      <footer class="post__footer">
+        <a class="button button--secondary" href="../index.html#projects">&larr; Back to Projects</a>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Alexander Musselwhite</p>
+  </footer>
+
+  <!-- The same script as the home page. The slideshow code finds no slideshow here
+       and quietly does nothing; the menu button and pill header work as normal. -->
+  <script src="../js/script.js"></script>
+
+  <!-- Visitor statistics (Umami Cloud), the same tag as index.html; the attributes
+       are explained there. -->
+  <script defer src="https://cloud.umami.is/script.js"
+          data-website-id="cbb5897f-5d2f-4e9e-b8ad-fc9d71ce182d"
+          data-domains="mrmusselwhite.github.io"
+          data-do-not-track="true"></script>
+</body>
+</html>

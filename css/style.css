@@ -1098,6 +1098,15 @@ main > section > h2 {
   color: var(--color-text-muted);
 }
 
+/* Centred the same way as the hero's button: `display: block` plus auto side
+   margins does the centring, and `width: fit-content` stops the button
+   stretching across the whole card. */
+.project-card .button {
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+}
+
 /* Only the gap widens here — the column count looks after itself above. */
 @media (min-width: 48rem) {
   #projects {
