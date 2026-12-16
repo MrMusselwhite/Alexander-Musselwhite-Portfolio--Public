@@ -1175,9 +1175,9 @@ main > section > h2 {
 /* --------------------------------------------------------------------------
    Blog post (blog/_template.html)
 
-   Same two widths as the home page: the story reads in the narrow prose column,
-   while the main image under the title spreads to the wide track (Alexander's
-   pick), so it opens the post like a cover picture.
+   Everything inside a post — header, opening image, story body, inline figures,
+   and footer — stays aligned to the reading column (--width-text, 42rem), so
+   the opening image doesn't tower over the prose or inline screenshots.
 
    Styled by class rather than by `main > section`, because a post is one
    <article>, not a stack of sections — none of the home page's section rules
@@ -1195,6 +1195,7 @@ main > section > h2 {
 }
 
 .post__header,
+.post__hero,
 .post__body,
 .post__footer {
   max-width: var(--width-text);
@@ -1255,7 +1256,8 @@ main > section > h2 {
    left-aligned, it looked out of line with the image's rounded corner).
    No top margin: the line-height alone leaves a small gap, which keeps the
    caption visibly attached to the image it describes. */
-.post__hero figcaption {
+.post__hero figcaption,
+.post__figure figcaption {
   text-align: center;
   text-wrap: balance;
   font-family: var(--font-mono);
@@ -1277,6 +1279,22 @@ main > section > h2 {
    every kind of element its own margin. */
 .post__body > * + * {
   margin-top: var(--space-sm);
+}
+
+/* Inline figures stay within the prose column (--width-text) and keep their
+   natural aspect ratio so chart labels and code blocks aren't cropped off.
+   A subtle 1px border keeps light-background screenshots framed against the
+   white page. Written after `* + *` so it wins on specificity. */
+.post__body .post__figure {
+  margin-block: var(--space-lg);
+}
+
+.post__figure img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-media);
 }
 
 .post__body p {
@@ -1336,6 +1354,9 @@ main > section > h2 {
 }
 
 .post__footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
   margin-top: var(--space-xl);
   padding-top: var(--space-lg);
   border-top: 1px solid var(--color-border);

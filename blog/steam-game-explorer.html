@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Steam Video Game Explorer: Finding Hidden Gems With SQL, Python &amp; Streamlit — Alexander Musselwhite</title>
+  <meta name="description" content="Why I built an interactive Streamlit analytics dashboard for 22,000+ Steam games — covering Indie vs. AAA trends, live SQL generation, and code-first BI.">
+  <!-- Colours the browser's own toolbar on phones to match the page background. -->
+  <meta name="theme-color" content="#ffffff">
+
+  <!-- The canonical link tells search engines which address is the "real" one for
+       this page, in case it's ever reachable under more than one. -->
+  <link rel="canonical" href="https://mrmusselwhite.github.io/Alexander-Musselwhite-Portfolio--Public/blog/steam-game-explorer.html">
+
+  <!-- Open Graph tags control the preview card LinkedIn and chat apps build when
+       someone pastes the link. Full addresses, because another company's server
+       reads them, not a browser sitting on this page. -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alexander Musselwhite">
+  <meta property="og:title" content="Steam Video Game Explorer: Finding Hidden Gems With SQL, Python &amp; Streamlit">
+  <meta property="og:description" content="Why I built an interactive Streamlit analytics dashboard for 22,000+ Steam games — covering Indie vs. AAA trends, live SQL generation, and code-first BI.">
+  <meta property="og:url" content="https://mrmusselwhite.github.io/Alexander-Musselwhite-Portfolio--Public/blog/steam-game-explorer.html">
+  <meta property="og:image" content="https://mrmusselwhite.github.io/Alexander-Musselwhite-Portfolio--Public/assets/images/blog/steam-dashboard.webp">
+  <!-- X/Twitter reads the og: tags above, but needs this one to show the large image. -->
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Starts the body font downloading before the stylesheet has been read.
+       crossorigin is required for fonts even on the same site, or the browser
+       ignores this and downloads the file a second time. -->
+  <link rel="preload" href="../assets/fonts/space-grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <!-- Same header as index.html; links start with ../index.html because the
+       sections live on the home page. -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="header-sentinel" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../index.html" class="site-nav__brand">Alex Musselwhite</a>
+
+      <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu">
+        <span class="nav-toggle__icon" aria-hidden="true"></span>
+      </button>
+
+      <ul class="site-nav__links" id="nav-menu" role="list">
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#skills">Skills</a></li>
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <article class="post" aria-labelledby="post-title">
+      <header class="post__header">
+        <a class="post__back" href="../index.html#projects">&larr; Back to Projects</a>
+
+        <h1 id="post-title">Steam Video Game Explorer: Finding Hidden Gems With SQL, Python &amp; Streamlit</h1>
+
+        <p class="post__subtitle">Building an interactive analytics web app to spot hidden-gem games — and why code-first dashboards are changing BI.</p>
+
+        <!-- Same wording as the tag on the project card. translate="no" stops a
+             browser's auto-translate rewriting a name. -->
+        <p class="post__tag" translate="no">Personal project</p>
+      </header>
+
+      <!-- fetchpriority="high" because this is the largest thing on screen when the
+           page opens — it must NOT be loading="lazy". -->
+      <figure class="post__hero">
+        <img src="../assets/images/blog/steam-dashboard.webp" width="1500" height="1000"
+             fetchpriority="high"
+             alt="The Steam Video Game Explorer dashboard showing the left Filter Games sidebar, five KPI cards across 22,719 curated games, the View Live SQL Query toggle, and a sortable table of top-rated games with cover art and user score bars.">
+        <figcaption>The main Game Explorer view: interactive sidebar filters, KPI summaries, and the live SQLite-backed catalog table.</figcaption>
+      </figure>
+
+      <div class="post__body">
+        <p>
+          Since a lot of my analytics work is done for companies, the data is private and I can’t
+          publish it on my portfolio. Because of that, I decided to build something for myself that
+          my friends and I could actually use: a
+          <a href="https://steam-game-explorer-dashboard.streamlit.app/" target="_blank" rel="noopener">video game discovery dashboard<span class="visually-hidden"> (opens in a new tab)</span></a>.
+        </p>
+        <p>
+          It’s designed to help you pick the next game worth investing your time and money into,
+          while also offering insights into the broader gaming landscape, particularly the split
+          between Indie (my favorite), AA, and AAA studios (the big blockbuster developers).
+        </p>
+
+        <h2>Why Studio Size Matters (And Finding Hidden Gems)</h2>
+        <p>
+          The main goal of the data is to show that big budgets don’t always make the best games.
+          It’s the thought and effort behind a project that really counts. While indie games might
+          not always look the prettiest, they often have interesting mechanics and are way more fun than massive AAA titles.
+        </p>
+        <p>
+          To prove this, I formulated custom variables in the dataset to categorize games into Indie,
+          AA, and AAA tiers. If you
+          <a href="https://steam-game-explorer-dashboard.streamlit.app/" target="_blank" rel="noopener">check out the dashboard<span class="visually-hidden"> (opens in a new tab)</span></a>,
+          be sure to try the Hidden Gem feature. It plots games by total review count against user
+          scores, making it easy to spot incredible titles that flew under the radar.
+        </p>
+
+        <figure class="post__figure">
+          <img src="../assets/images/blog/steam-hidden-gems.webp" width="1060" height="881"
+               loading="lazy"
+               alt="Scatter plot of Review Volume vs. Steam User Score comparing Indie, AA, and AAA games, with 407 Hidden Gems (under 1,000 reviews and 90%+ score) highlighted in the top-left quadrant.">
+          <figcaption>The Reviews vs. User Score scatter plot separates under-the-radar Hidden Gems on the left from Mainstream Classics on the right.</figcaption>
+        </figure>
+
+        <h2>The Dataset</h2>
+        <p>
+          To power the dashboard, I used the
+          <a href="https://huggingface.co/datasets/FronkonGames/steam-games-dataset" target="_blank" rel="noopener">FronkonGames/steam-games-dataset<span class="visually-hidden"> (opens in a new tab)</span></a>
+          from Hugging Face, which scraped Steam’s massive library of games. I went with Steam
+          because most titles available on other platforms eventually end up there too, making it
+          the most platform-agnostic dataset I could get my hands on.
+        </p>
+
+        <h2>Under the Hood: Building with Python, SQL, and Streamlit</h2>
+        <p>
+          This is my first time building a dashboard as a standalone web app. Usually, I build in
+          Tableau or other traditional BI tools, so working with
+          <a href="https://streamlit.io/" target="_blank" rel="noopener">Streamlit<span class="visually-hidden"> (opens in a new tab)</span></a>
+          was a fun shift.
+        </p>
+        <p>
+          Streamlit pulls the code directly from
+          <a href="https://github.com/MrMusselwhite/video_game_dashboard" target="_blank" rel="noopener">my GitHub repository<span class="visually-hidden"> (opens in a new tab)</span></a>
+          (which you can check out yourself) and hosts it on their servers. I really enjoyed working
+          with their framework for a few reasons:
+        </p>
+        <ul>
+          <li><strong>Accessibility:</strong> It’s free to host for small fish like me.</li>
+          <li><strong>Pure Data Stack:</strong> You build everything in Python and SQL, and the framework more or less takes care of the frontend for you.</li>
+          <li><strong>Enterprise Potential:</strong> While I still need to explore this in detail, because Streamlit is open-source, businesses can actually self-host it on their own internal servers rather than relying on Streamlit’s public cloud.</li>
+        </ul>
+
+        <h3>Live SQL Generation</h3>
+        <p>
+          One feature I’m particularly proud of is a dropdown tab that reveals the exact SQL queries
+          running behind the scenes whenever you click a filter. This is super useful for fellow
+          analysts when building ad-hoc queries, and it’s a massive help for business stakeholders
+          who need to pull specific data without knowing how to write SQL. They just interact with
+          the visual filters, and the app writes the query for them.
+        </p>
+
+        <figure class="post__figure">
+          <img src="../assets/images/blog/steam-live-sql.webp" width="1060" height="840"
+               loading="lazy"
+               alt="Expanded View Live SQL Query panel displaying the formatted read-only SQLite SELECT statement, FROM games clause, and ORDER BY logic generated by the dashboard’s active filters.">
+          <figcaption>Expanding the Live SQL Query dropdown reveals the exact read-only SQLite query built from the current filters.</figcaption>
+        </figure>
+
+        <h2>Why Code-First Dashboards Are the Future</h2>
+        <p>
+          After building this, I can honestly say that web-app frameworks, or at least AI-assisted
+          dashboard prototyping, are the future of BI.
+        </p>
+        <p>
+          With AI agent-assisted coding, a working prototype can now be spun up in a single
+          afternoon. Because things are moving this fast, I’m sure the role of data analysts will
+          shift away from manual dashboard building and more toward aligning with stakeholders and
+          driving actual adoption.
+        </p>
+        <p>
+          Of course, with more speed comes the risk of more junk being built. In a previous
+          project, I tackled this exact issue by building a
+          <a href="../index.html#projects">Tableau “dashboard of dashboards”</a> to monitor usage,
+          ensuring corporate dashboards don’t go unseen or underused, and helping teams quantify
+          the actual value of their analytics portfolio.
+        </p>
+      </div>
+
+      <footer class="post__footer">
+        <a class="button" href="https://steam-game-explorer-dashboard.streamlit.app/"
+           target="_blank" rel="noopener">
+          Try the live dashboard<span class="visually-hidden"> (opens in a new tab)</span>
+        </a>
+        <a class="button button--secondary" href="../index.html#projects">&larr; Back to Projects</a>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Alexander Musselwhite</p>
+  </footer>
+
+  <!-- The same script as the home page. The slideshow code finds no slideshow here
+       and quietly does nothing; the menu button and pill header work as normal. -->
+  <script src="../js/script.js"></script>
+
+  <!-- Visitor statistics (Umami Cloud), the same tag as index.html; the attributes
+       are explained there. -->
+  <script defer src="https://cloud.umami.is/script.js"
+          data-website-id="cbb5897f-5d2f-4e9e-b8ad-fc9d71ce182d"
+          data-domains="mrmusselwhite.github.io"
+          data-do-not-track="true"></script>
+</body>
+</html>

@@ -252,9 +252,26 @@
            width/height are the file's real pixel size, not the displayed size — they let the
            browser reserve the right shape before the file arrives, so the page doesn't lurch as
            images load. loading="lazy" holds each download back until the image is near the
-           screen; the whole section sits well below the fold, so none of the six competes with
+           screen; the whole section sits well below the fold, so none of the eight competes with
            the initial page load. The alt text describes what each image shows, because the
            images carry information about the project rather than just decorating the card. -->
+      <article class="project-card">
+        <img class="project-card__media" src="assets/images/steam-dashboard.webp"
+             width="900" height="600" loading="lazy"
+             alt="Streamlit analytics dashboard showing filters for 22,719 Steam games, five KPI summary cards, a live SQL query toggle, and a sortable table of top-rated games.">
+        <h3>Steam Video Game Explorer <span class="project-card__tag">Personal project</span></h3>
+        <p>An interactive SQL and Python analytics dashboard built in Streamlit, exploring 22,000+ curated Steam games across player reception, playtime engagement, pricing value, and Indie vs. AA/AAA studio trends. Live filters dynamically generate the underlying SQL query alongside KPI summaries, scatter plots, and genre comparisons.</p>
+        <a class="button" href="blog/steam-game-explorer.html">Read more<span class="visually-hidden"> about the Steam Video Game Explorer dashboard</span></a>
+      </article>
+
+      <article class="project-card">
+        <img class="project-card__media" src="assets/images/genie.webp"
+             width="900" height="600" loading="lazy"
+             alt="Databricks Genie Code logo showing a stylised lamp icon on a dark teal starry background.">
+        <h3>Databricks Genie Agent <span class="project-card__tag">Nike EMEA</span></h3>
+        <p>Built the semantic layer behind a Databricks Genie AI agent on Nike Supply Chain's main orderbook dataset, letting users generate SQL queries and basic Python visuals in plain English. I defined the business terms and data fields it relies on, wrote guided prompts and a how-to guide, and piloted its outputs against an analyst's output before team-wide rollout, thus enabling self-serve analytics for business users and cutting ad-hoc request time roughly in half.</p>
+      </article>
+
       <article class="project-card">
         <img class="project-card__media" src="assets/images/dashboard-of-dashboards.webp"
              width="900" height="600" loading="lazy"
